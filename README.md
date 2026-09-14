@@ -5,3 +5,4 @@ git remote set-url origin https://Sabinamin@github.com/Sabinamin/study1_pkg.git
 printf "protocol=https\nhost=github.com\n\n" | git credential reject
 git remote set-url origin https://github.com/Sabinamin/study1_pkg.git
 git pull origin main --allow-unrelated-histories
+git pull --no-rebase origin main --allow-unrelated-histories
