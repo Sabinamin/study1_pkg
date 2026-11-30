@@ -54,3 +54,5 @@ def main():
 
 if __name__ == '__main__':
     main()
+    'temperature_monitor = study_pkg.temperature_monitor:main',
+    'temperature_monitor = super_Kirill1_study_pkg.temperature_monitor:main',
