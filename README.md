@@ -154,3 +154,4 @@ setup(
         ],
     },
 )
+ros2 pkg executables super_Kirill1_study_pkg
