@@ -159,3 +159,4 @@ setup(
 )
 ros2 pkg executables super_Kirill1_study_pkg
 cd ~/ros2_3492_ws
+grep -n temperature_monitor ~/ros2_3492_ws/src/super_Kirill1_study_pkg/setup.py
