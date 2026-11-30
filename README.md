@@ -1,3 +1,6 @@
+colcon build --packages-select super_Kirill1_study_pkg
+source install/setup.zsh
+ros2 pkg executables super_Kirill1_study_pkg
 # study1_pkg
 printf "protocol=https\nhost=github.com\n\n" | git credential reject
 git remote set-url origin https://Sabinamin@github.com/Sabinamin/study1_pkg.git
