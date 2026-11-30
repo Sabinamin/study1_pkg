@@ -56,3 +56,65 @@ if __name__ == '__main__':
     main()
     'temperature_monitor = study_pkg.temperature_monitor:main',
     'temperature_monitor = super_Kirill1_study_pkg.temperature_monitor:main',
+
+from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument
+from launch.substitutions import LaunchConfiguration
+from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
+
+
+def generate_launch_description():
+
+    freq_arg = DeclareLaunchArgument(
+        'frequency',
+        default_value='5.0'
+    )
+
+    min_arg = DeclareLaunchArgument(
+        'min_temperature',
+        default_value='10.0'
+    )
+
+    max_arg = DeclareLaunchArgument(
+        'max_temperature',
+        default_value='40.0'
+    )
+
+    topic_arg = DeclareLaunchArgument(
+        'topic_name',
+        default_value='/temperature'
+    )
+
+    frequency = LaunchConfiguration('frequency')
+    min_temp = LaunchConfiguration('min_temperature')
+    max_temp = LaunchConfiguration('max_temperature')
+    topic = LaunchConfiguration('topic_name')
+
+    return LaunchDescription([
+        freq_arg,
+        min_arg,
+        max_arg,
+        topic_arg,
+
+        Node(
+            package='study_pkg',
+            executable='temperature_publisher',
+            parameters=[{
+                'frequency': ParameterValue(frequency, value_type=float),
+                'topic_name': topic
+            }],
+            output='screen'
+        ),
+
+        Node(
+            package='study_pkg',
+            executable='temperature_monitor',
+            parameters=[{
+                'min_temperature': ParameterValue(min_temp, value_type=float),
+                'max_temperature': ParameterValue(max_temp, value_type=float),
+                'topic_name': topic
+            }],
+            output='screen'
+        )
+    ])
